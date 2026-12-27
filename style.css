@@ -1,0 +1,35 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.6;background:#f3f8ff;color:#14213d}
+
+/* Yêu cầu 3: liên kết bỏ qua, chỉ hiện khi focus */
+.skip{position:absolute;left:-9999px;top:8px;z-index:10;padding:10px 16px;background:#ffd23f;color:#14213d}
+.skip:focus{left:8px}
+
+/* Yêu cầu 4 và 7: thanh điều hướng dùng flex */
+nav{background:#14213d;border-bottom:6px solid #ffd23f;box-shadow:0 4px 12px rgba(20,33,61,.3)}
+nav ul{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;list-style:none;margin:0;padding:14px}
+nav a{display:block;padding:8px 20px;border-radius:30px;color:#fff;font-weight:bold;text-decoration:none;transition:background .3s,color .3s}
+nav a:hover,nav a:focus,nav a[aria-current="page"]{background:#ffd23f;color:#14213d}
+
+main{max-width:900px;margin:auto;padding:20px;text-align:center}
+footer{text-align:center;padding:16px}
+
+/* Yêu cầu 5: mô hình hộp cho ảnh */
+img{max-width:100%;height:auto;padding:6px;background:#fff;border:3px solid #14213d;border-radius:16px}
+
+/* Yêu cầu 6: grid hai cột */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.grid article{background:#fff;padding:16px;border-radius:12px}
+
+/* Yêu cầu 7: flex cho ảnh */
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+.gallery img{width:260px;transition:transform .4s,box-shadow .4s}
+
+/* Yêu cầu 9: nth-child */
+.gallery img:nth-child(even){border-radius:50px;border-color:#c1121f}
+
+/* Yêu cầu 8: hiệu ứng hover */
+.gallery img:hover{transform:scale(1.08) rotate(-3deg);box-shadow:0 12px 24px rgba(20,33,61,.35)}
+
+@media (max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.grid article{padding:8px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
